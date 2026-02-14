@@ -1,0 +1,42 @@
+# Slice-Aware Training Configuration
+# ====================================
+
+# Data settings
+data:
+  input_data_key: "input_data"
+  task_name: "task"
+  dataset_name: "SnorkelDataset"
+
+# Model settings
+model:
+  head_dim: 128                # Output dimension of the base architecture
+  scorer_metrics:
+    - "accuracy"
+    - "f1"
+
+# Training settings
+training:
+  n_epochs: 5
+  lr: 0.001
+  l2: 0.0
+  grad_clip: 1.0
+  optimizer: "adam"             # Options: sgd, adam, adamax
+  lr_scheduler: "constant"     # Options: constant, linear, exponential, step
+  batch_size: 32
+  shuffle: true
+  seed: 42
+  progress_bar: true
+
+# Slice combiner settings
+slice_combiner:
+  temperature: 1.0             # Softmax temperature for attention weights
+
+# Logging and checkpointing
+logging:
+  enabled: false
+  log_writer: "json"           # Options: json, tensorboard
+  log_dir: "logs/"
+
+checkpointing:
+  enabled: false
+  checkpoint_dir: "checkpoints/"
